@@ -1,34 +1,79 @@
-<<<<<<< HEAD
-# Welcome to your Lovable project
+# SeatLine – Event Booking Platform
 
-This project was built with [Lovable](https://lovable.dev).
+SeatLine is an event booking application developed using Lovable that allows users to explore events, check seat availability, reserve seats, and manage their bookings through a user-friendly platform.
 
-## Build with Lovable
+## 🚀 Features
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- User registration and authentication
+- Event browsing and event details
+- Seat availability management
+- Event seat reservations
+- Booking management
+- Secure authentication using Supabase
+- Database integration for storing application data
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## 🛠️ Technologies Used
 
-## Development
+### Backend
+- Supabase
+- Supabase Authentication
+- Supabase Database
+- TanStack Start
+- Node.js
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+### Development Platform
+- Lovable
+- Git and GitHub
+- Vercel
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+## 🗄️ Database
+
+**Supabase Database**
+
+Supabase is used to manage and store application data, including:
+
+- User information
+- Event details
+- Booking records
+- Seat reservation information
+
+## ⚙️ Project Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/thanushachowdhary/SeatLine.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd SeatLine
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Configure the Supabase URL and API key in your environment variables according to the project's Supabase configuration.
+
+### 5. Run the Application
+
+```bash
 npm run dev
 ```
 
-## Built with
+### 6. Production Build
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
-=======
-# SeatLine
-Event and seat booking application
->>>>>>> ac3fd0321f8aa935cc8c1f017db99553d2ddb7c3
+```bash
+npm run build
+```
+
+## 🎯 Project Objective
+
+To simplify event booking by providing an efficient system for event discovery, seat availability tracking, and reservation management.
+
