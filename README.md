@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Welcome to your Lovable project
 
 This project was built with [Lovable](https://lovable.dev).
@@ -27,3 +28,7 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+=======
+# SeatLine
+Event and seat booking application
+>>>>>>> ac3fd0321f8aa935cc8c1f017db99553d2ddb7c3
