@@ -1,12 +1,11 @@
+
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 import { rememberSignInStarted } from "@/lib/post-auth";
 
@@ -14,7 +13,10 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "Sign in — Seatline" },
-      { name: "description", content: "Sign in or create a Seatline account to book event seats." },
+      {
+        name: "description",
+        content: "Sign in or create a Seatline account to book event seats.",
+      },
       { property: "og:title", content: "Sign in — Seatline" },
       {
         property: "og:description",
@@ -31,7 +33,12 @@ type Mode = "sign-in" | "sign-up";
 
 function GoogleLogo() {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" className="size-[18px]!">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="size-[18px]!"
+    >
       <path
         fill="#4285F4"
         d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
@@ -54,6 +61,7 @@ function GoogleLogo() {
 
 function AuthPage() {
   const navigate = useNavigate();
+
   const [mode, setMode] = useState<Mode>("sign-in");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -64,9 +72,13 @@ function AuthPage() {
   // Already signed in: go straight to the events.
   useEffect(() => {
     let active = true;
+
     supabase.auth.getSession().then(({ data }) => {
-      if (active && data.session) navigate({ to: "/events", replace: true });
+      if (active && data.session) {
+        navigate({ to: "/events", replace: true });
+      }
     });
+
     return () => {
       active = false;
     };
@@ -75,18 +87,25 @@ function AuthPage() {
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
+
     try {
       if (mode === "sign-in") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+
         if (error) {
           toast.error(error.message);
           return;
         }
+
         navigate({ to: "/events" });
         return;
       }
 
       rememberSignInStarted();
+
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -95,10 +114,12 @@ function AuthPage() {
           data: { display_name: name.trim() },
         },
       });
+
       if (error) {
         toast.error(error.message);
         return;
       }
+
       if (data.session) {
         navigate({ to: "/events" });
       } else {
@@ -109,23 +130,29 @@ function AuthPage() {
     }
   }
 
-  async function handleProvider(provider: "google" | "lovable") {
+  // Google authentication using Supabase OAuth.
+  async function handleProvider() {
     rememberSignInStarted();
-    const result = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: window.location.origin,
+
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/events`,
+      },
     });
-    if (result.error) {
-      toast.error("Sign-in didn't complete. Please try again.");
-      return;
+
+    if (error) {
+      toast.error(error.message);
     }
-    if (result.redirected) return;
-    navigate({ to: "/events" });
   }
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <header className="mx-auto w-full max-w-5xl px-6 py-6">
-        <Link to="/" className="font-display text-xl font-bold tracking-tight">
+        <Link
+          to="/"
+          className="font-display text-xl font-bold tracking-tight"
+        >
           Seatline
         </Link>
       </header>
@@ -135,10 +162,13 @@ function AuthPage() {
           {confirmSentTo ? (
             <div>
               <h1 className="text-2xl font-bold">Check your email</h1>
+
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                We sent a confirmation link to <strong>{confirmSentTo}</strong>. Open it to finish
+                We sent a confirmation link to{" "}
+                <strong>{confirmSentTo}</strong>. Open it to finish
                 creating your account, then you'll be signed in.
               </p>
+
               <Button
                 variant="outline"
                 className="mt-6 w-full"
@@ -153,18 +183,25 @@ function AuthPage() {
           ) : (
             <>
               <h1 className="text-2xl font-bold">
-                {mode === "sign-in" ? "Sign in" : "Create your account"}
+                {mode === "sign-in"
+                  ? "Sign in"
+                  : "Create your account"}
               </h1>
+
               <p className="mt-1 text-sm text-muted-foreground">
                 {mode === "sign-in"
                   ? "Welcome back. Your seats are waiting."
                   : "It takes a minute, then you can hold seats."}
               </p>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <form
+                onSubmit={handleSubmit}
+                className="mt-6 space-y-4"
+              >
                 {mode === "sign-up" && (
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Your name</Label>
+
                     <Input
                       id="name"
                       value={name}
@@ -175,8 +212,10 @@ function AuthPage() {
                     />
                   </div>
                 )}
+
                 <div className="space-y-1.5">
                   <Label htmlFor="email">Email</Label>
+
                   <Input
                     id="email"
                     type="email"
@@ -186,20 +225,33 @@ function AuthPage() {
                     required
                   />
                 </div>
+
                 <div className="space-y-1.5">
                   <Label htmlFor="password">Password</Label>
+
                   <Input
                     id="password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    autoComplete={mode === "sign-in" ? "current-password" : "new-password"}
+                    autoComplete={
+                      mode === "sign-in"
+                        ? "current-password"
+                        : "new-password"
+                    }
                     minLength={8}
                     required
                   />
                 </div>
-                <Button type="submit" className="h-10 w-full" disabled={busy}>
-                  {mode === "sign-in" ? "Sign in" : "Create account"}
+
+                <Button
+                  type="submit"
+                  className="h-10 w-full"
+                  disabled={busy}
+                >
+                  {mode === "sign-in"
+                    ? "Sign in"
+                    : "Create account"}
                 </Button>
               </form>
 
@@ -213,31 +265,31 @@ function AuthPage() {
                 <Button
                   type="button"
                   variant="outline"
-                  onClick={() => handleProvider("google")}
+                  onClick={handleProvider}
                   className="h-10 w-full gap-2.5 border-[#747775] bg-[#FFFFFF] px-3 text-[#1F1F1F] hover:bg-[#F2F2F2] hover:text-[#1F1F1F]"
                 >
                   <GoogleLogo />
                   Continue with Google
                 </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => handleProvider("lovable")}
-                  className="h-10 w-full gap-2.5 px-3"
-                >
-                  <LovableMark className="size-[18px]!" />
-                  Continue with Lovable
-                </Button>
               </div>
 
               <p className="mt-6 text-center text-sm text-muted-foreground">
-                {mode === "sign-in" ? "New here?" : "Already have an account?"}{" "}
+                {mode === "sign-in"
+                  ? "New here?"
+                  : "Already have an account?"}{" "}
+
                 <button
                   type="button"
                   className="font-medium text-foreground underline underline-offset-4"
-                  onClick={() => setMode(mode === "sign-in" ? "sign-up" : "sign-in")}
+                  onClick={() =>
+                    setMode(
+                      mode === "sign-in" ? "sign-up" : "sign-in"
+                    )
+                  }
                 >
-                  {mode === "sign-in" ? "Create an account" : "Sign in"}
+                  {mode === "sign-in"
+                    ? "Create an account"
+                    : "Sign in"}
                 </button>
               </p>
             </>
