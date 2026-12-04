@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796360416508,
+      "tag": "0000_bus_trip_seat_booking",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796361124369,
+      "tag": "0001_bus_wording_in_hold_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796361197672,
+      "tag": "0002_exact_seat_selection",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796361803609,
+      "tag": "0003_events_instead_of_buses",
+      "breakpoints": true
+    }
+  ]
+}
